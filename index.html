@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>온톨로지 기말 동료평가</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --ink:#1d2330; --sub:#5d6575; --line:#e3e6ec;
+  --brand:#8a1538; --brand-ink:#fff; --ok:#1f8a4c; --warn:#b4541a; --err:#c0263a;
+  --g1:#e0a800; --g2:#2f9a5e; --g3:#d4506f; --g4:#3f74d1;
+  --g1s:#fff6d6; --g2s:#dff3e6; --g3s:#fde3ea; --g4s:#e1ebfb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+.wrap.wide{max-width:1100px}
+header.top{background:var(--brand);color:var(--brand-ink)}
+header.top .in{max-width:1100px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header.top h1{font-size:17px;margin:0;font-weight:700;flex:1;min-width:200px}
+header.top .who{font-size:14px;opacity:.95}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.card h2{font-size:17px;margin:0 0 10px}
+.muted{color:var(--sub);font-size:14px}
+label{display:block;font-size:14px;color:var(--sub);margin:12px 0 4px}
+input[type=text],input[type=password],input[type=number],select{width:100%;font-size:17px;padding:11px 12px;border:1px solid #cfd4dc;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #cfd4dc;background:#fff;color:var(--ink);padding:10px 14px}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+button.block{width:100%;padding:14px;font-size:17px;margin-top:16px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;border-color:rgba(255,255,255,.6);color:#fff;padding:6px 12px;font-size:14px}
+button.sm{padding:6px 10px;font-size:13px}
+button.danger{color:var(--err);border-color:#f0b9c1}
+.tabs{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.tabs button{border-radius:999px;padding:8px 16px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg{display:flex;border:1px solid #cfd4dc;border-radius:10px;overflow:hidden;margin-bottom:6px}
+.seg button{flex:1;border:0;border-radius:0;padding:11px}
+.seg button.on{background:var(--brand);color:#fff;font-weight:700}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px}
+.msg.err{background:#fdecee;color:var(--err)}
+.msg.ok{background:#e6f5ec;color:var(--ok)}
+.msg.info{background:#eef2f8;color:#2d4467}
+.grp{border-radius:14px;padding:14px;margin:12px 0;border:1px solid var(--line)}
+.grp .gh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.grp .gn{font-weight:800;font-size:18px}
+.grp .gv{font-weight:800;font-size:26px}
+.grp .mem{font-size:13px;color:var(--sub);margin:2px 0 10px}
+.g1{background:var(--g1s)}.g2{background:var(--g2s)}.g3{background:var(--g3s)}.g4{background:var(--g4s)}
+.pills{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.pills button{padding:10px 0;font-weight:700;font-size:16px;background:#fff}
+.pills button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.meter{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.meter .row{display:flex;justify-content:space-between;font-size:15px}
+.bar{height:10px;background:#eceff3;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--brand);transition:width .2s}
+.bar i.full{background:var(--ok)}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;background:#eceff3;color:var(--sub);white-space:nowrap}
+.badge.ok{background:#e6f5ec;color:var(--ok)}
+.badge.warn{background:#fdf0e6;color:var(--warn)}
+.badge.err{background:#fdecee;color:var(--err)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--sub);font-weight:600;font-size:13px;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.credit-in{width:70px!important;padding:6px 8px!important;font-size:15px!important;text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi .v{font-size:24px;font-weight:800}
+.kpi .l{font-size:13px;color:var(--sub)}
+.row-flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.switch:last-child{border-bottom:0}
+.switch .t{font-weight:600}
+.switch .d{font-size:13px;color:var(--sub)}
+.switch input[type=number],.switch select{width:110px}
+.demo{background:#fff4d6;color:#6b4e00;font-size:13px;text-align:center;padding:6px 12px}
+footer{text-align:center;margin-top:28px;font-size:13px;color:var(--sub)}
+footer a{color:var(--sub)}
+.admin-link{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:13px;background:var(--card)}
+.summary-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.summary-line:last-child{border-bottom:0}
+.big-status{font-size:15px;font-weight:700;padding:8px 14px;border-radius:99px;display:inline-block}
+.big-status.open{background:#e6f5ec;color:var(--ok)}
+.big-status.closed{background:#eceff3;color:var(--sub)}
+.matrix td.z{color:#b6bcc6}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:44px;height:44px;padding:0;font-size:22px;font-weight:700;border-radius:12px;background:#fff}
+.stepper .sv{min-width:56px;text-align:center;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.stepper .sv small{font-size:13px;font-weight:600;margin-left:2px}
+.sec-h{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
+.sec-h h2{margin:0 0 2px}
+.sec-n{font-size:22px;font-weight:800;color:var(--brand);line-height:1.2}
+.pm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.pm-num{font-weight:800;font-variant-numeric:tabular-nums;color:var(--warn)}
+.pm-num.ok{color:var(--ok)}
+.pm-err{color:var(--sub)}
+.pm-ok{color:var(--ok);font-weight:700}
+.trio{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.trio span{padding:6px 10px;border-radius:99px;background:#fdf0e6;color:var(--warn);font-variant-numeric:tabular-nums}
+.trio span.done{background:#e6f5ec;color:var(--ok)}
+.grp .gn{font-weight:800;font-size:18px}
+.prow,.crow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow:last-child,.crow:last-child{border-bottom:0}
+.cgroup{margin-top:10px}
+.cg-h{font-size:13px;font-weight:700;color:var(--sub);margin:6px 0 2px}
+.pills4{display:grid;grid-template-columns:repeat(4,44px);gap:6px}
+.pills4 button{padding:9px 0;font-weight:700;background:#fff}
+.pills4 button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sh{font-size:15px;margin:16px 0 4px;color:var(--brand)}
+.rules{margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.7}
+@media (max-width:520px){
+  .pills button{font-size:15px;padding:9px 0}
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><p class="muted">불러오는 중…</p></div></div>
+<script type="module">
+/* =====================================================================
+   온톨로지 프로젝트 최종 발표 · 기말 동료평가
+   설정 — FIREBASE_CONFIG 가 null 이면 브라우저에만 저장되는 "데모 모드"
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCR7KDxfjkItrEK4aBAtRr8uO_s0NYLVoo",
+  authDomain: "ontology-pe-final.firebaseapp.com",
+  projectId: "ontology-pe-final",
+  storageBucket: "ontology-pe-final.firebasestorage.app",
+  messagingSenderId: "941914069133",
+  appId: "1:941914069133:web:31d5d6f50ff0bd1491eac4"
+};
+const ADMIN_NAME = '오상진';                 // 관리자 로그인 시 입력하는 이름
+const ADMIN_EMAIL = 'osjin70@gmail.com';   // Firebase Authentication 관리자 계정 (firestore.rules 와 동일하게)
+// 관리자 비밀번호는 코드에 쓰지 않습니다. 운영 모드는 Firebase Authentication, 데모 모드는 아래 해시로 확인
+const ADMIN_DEMO_HASH = '81455ce39cefbd748248f34c767d8734dbd375a6820688866f0db38e71fc48e9';
+// 명단 순서 = 점수 칸 순서(idx). 바꾸면 settings/final 의 roster·groups 도 다시 준비해야 합니다.
+const ROSTER = [
+  {sid:'25114158',name:'박세훈',group:1},{sid:'25114201',name:'정채빈',group:1},
+  {sid:'25150551',name:'김민규',group:1},{sid:'26114200',name:'XIN MENGRAN',group:1},
+  {sid:'26150068',name:'이욱경',group:2},{sid:'26114208',name:'권수빈',group:2},
+  {sid:'26110299',name:'ZHU LIPING',group:2},
+  {sid:'25120509',name:'이지호',group:3},{sid:'25120529',name:'김동혁',group:3},
+  {sid:'25150570',name:'KHODZHAEVA NILUFAR',group:3},
+  {sid:'26160013',name:'이혜정',group:4},{sid:'26160014',name:'최승범',group:4},
+];
+const N = ROSTER.length;            // 12
+const GROUPS = [1,2,3,4];
+const DEFAULT_FINAL = {
+  title: '온톨로지 프로젝트 최종 발표 · 기말 동료평가',
+  open: false,
+  maxSubmits: 4,                  // 최초 제출 1회 + 수정 3회
+  teamTotal: 25, teamMax: 15, teamMin: 0,      // ① 다른 팀 평가
+  peerTotal: 10, peerMax: 10,                  // ② 같은 팀원 기여도 (1인 상한 없음 = 10)
+  classTotal: 10, classMax: 3, classIncludeTeam: true,   // ③ 학기 기여도
+  wTeam: 60, wPeer: 25, wClass: 15,            // 성적 환산 가중치(%)
+  peerMode: 'raw',                             // ② 환산: raw = 받은 점수 그대로 / index = 팀 평균 대비 지수
+  roster: ROSTER.map(r => r.sid),
+  groups: ROSTER.map(r => r.group)
+};
+const FB_VER = '10.12.2';
+
+/* ---------------- 공통 유틸 ---------------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch{ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch{} },
+  del(k){ try{ localStorage.removeItem(k); }catch{} }
+};
+async function sha256(t){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+}
+const pinHash = (sid, pin) => sha256(`ontology-pe-v1:${sid}:${pin}`);
+async function pbkdf2(pw){
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const b = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:new TextEncoder().encode('ontology-pe-admin-v1'), iterations:200000}, k, 256);
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+}
+const toDate = ts => !ts ? null : (ts.toDate ? ts.toDate() : new Date(ts));
+const fmtTime = ts => { const d = toDate(ts); return d ? d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}) : '-'; };
+const idxOf = sid => ROSTER.findIndex(r => r.sid === sid);
+const sum = a => a.reduce((x,y) => x + (y || 0), 0);
+const zeros = n => Array(n).fill(0);
+const isInt = v => Number.isInteger(v);
+const f2 = v => (Math.round(v * 100) / 100).toFixed(2);
+
+/* 제출 검증 (Firestore 보안 규칙과 같은 내용) — 항목별 오류 메시지를 돌려줌 */
+function validateFinal(stu, cfg, d){
+  const c = {...DEFAULT_FINAL, ...cfg};
+  const errs = {gen:'', t:'', p:'', c:''};
+  if (!c.open) errs.gen = '현재 평가가 진행 중이 아닙니다.';
+  else if (!stu.present) errs.gen = '출석 처리된 학생만 평가에 참여할 수 있습니다.';
+  const me = idxOf(stu.id), g = stu.group;
+  // ① 다른 팀
+  const t = d.t || [];
+  if (t.length !== 4 || t.some(v => !isInt(v))) errs.t = '점수를 다시 선택하세요.';
+  else if (t[g-1] !== 0) errs.t = '자기 팀은 평가할 수 없습니다.';
+  else if (GROUPS.some(x => x !== g && (t[x-1] < c.teamMin || t[x-1] > c.teamMax))) errs.t = `한 팀에 ${c.teamMin}~${c.teamMax}점을 줄 수 있습니다.`;
+  else if (sum(t) !== c.teamTotal) errs.t = `${c.teamTotal}점을 모두 배분하세요. (현재 ${sum(t)}점)`;
+  // ② 같은 팀원
+  const p = d.p || [];
+  if (p.length !== N || p.some(v => !isInt(v) || v < 0)) errs.p = '점수를 다시 선택하세요.';
+  else if (p.some((v,i) => v > 0 && (i === me || c.groups[i] !== g))) errs.p = '같은 팀원(본인 제외)에게만 줄 수 있습니다.';
+  else if (p.some(v => v > c.peerMax)) errs.p = `한 사람에게 최대 ${c.peerMax}점입니다.`;
+  else if (sum(p) !== c.peerTotal) errs.p = `${c.peerTotal}점을 모두 배분하세요. (현재 ${sum(p)}점)`;
+  // ③ 학기 기여
+  const cc = d.c || [];
+  if (cc.length !== N || cc.some(v => !isInt(v) || v < 0)) errs.c = '점수를 다시 선택하세요.';
+  else if (cc[me] !== 0) errs.c = '본인에게는 줄 수 없습니다.';
+  else if (!c.classIncludeTeam && cc.some((v,i) => v > 0 && c.groups[i] === g)) errs.c = '같은 팀원에게는 줄 수 없습니다.';
+  else if (cc.some(v => v > c.classMax)) errs.c = `한 사람에게 최대 ${c.classMax}점입니다.`;
+  else if (sum(cc) !== c.classTotal) errs.c = `${c.classTotal}점을 모두 배분하세요. (현재 ${sum(cc)}점)`;
+  return errs;
+}
+const firstErr = e => e.gen || e.t || e.p || e.c || '';
+
+/* ---------------- 데모 백엔드 (localStorage) ---------------- */
+function makeMock(){
+  const K = 'pe-final-demo-v1';
+  let s = null;
+  try { s = JSON.parse(store.get(K)); } catch {}
+  const fresh = () => {
+    const x = {students:{}, final:null, pins:{}, finals:{}};
+    ROSTER.forEach(r => x.students[r.sid] = {name:r.name, group:r.group, registered:false, present:false, fprev:0});
+    return x;
+  };
+  if (!s || !s.students) s = fresh();
+  const subs = {students:new Set(), cfg:new Set(), finals:new Set()};
+  const listStu = () => Object.entries(s.students).map(([id,v]) => ({id, ...v}));
+  const listEv = () => Object.entries(s.finals).map(([id,v]) => ({id, ...v}));
+  const emit = () => { subs.students.forEach(f => f(listStu())); subs.cfg.forEach(f => f(s.final ? {...s.final} : null)); subs.finals.forEach(f => f(listEv())); };
+  const save = () => { store.set(K, JSON.stringify(s)); emit(); };
+  window.addEventListener('storage', e => { if (e.key === K && e.newValue){ try{ s = JSON.parse(e.newValue); emit(); }catch{} } });
+  const sub = (set, fn, val) => { set.add(fn); setTimeout(() => fn(val()), 0); return () => set.delete(fn); };
+  let admin = null; const authFns = new Set();
+  const tick = () => new Promise(r => setTimeout(r, 60));
+  const used = sid => { let mx = s.students[sid].fprev || 0; for (const e of Object.values(s.finals)) if (e.sid === sid) mx = Math.max(mx, e.submitCount); return mx; };
+  return {
+    mode:'demo',
+    subStudents: fn => sub(subs.students, fn, listStu),
+    subCfg: fn => sub(subs.cfg, fn, () => s.final ? {...s.final} : null),
+    subFinals: fn => sub(subs.finals, fn, listEv),
+    async pinExists(key){ await tick(); return !!s.pins[key]; },
+    async register(sid, h){
+      await tick();
+      if (s.students[sid].registered) throw new Error('이미 PIN이 등록된 학생입니다.');
+      s.pins[sid + '_' + h] = {sid, h}; s.students[sid].registered = true; save();
+    },
+    async getEval(key){ return s.finals[key] ? JSON.parse(JSON.stringify(s.finals[key])) : null; },
+    async saveEval(key, data){
+      await tick();
+      const pin = s.pins[key];
+      if (!pin || pin.sid !== data.sid) throw new Error('인증 정보가 올바르지 않습니다. 다시 로그인해 주세요.');
+      const stu = {id:data.sid, ...s.students[data.sid]};
+      const err = firstErr(validateFinal(stu, s.final, data)); if (err) throw new Error(err);
+      const prev = s.finals[key];
+      const expected = prev ? prev.submitCount + 1 : (stu.fprev || 0) + 1;
+      if (data.submitCount !== expected || expected > s.final.maxSubmits) throw new Error('수정 가능 횟수를 초과했습니다.');
+      s.finals[key] = {...data, submittedAt: Date.now()}; save();
+    },
+    onAuth(fn){ authFns.add(fn); setTimeout(() => fn(admin), 0); },
+    async adminSignIn(pw){
+      if (await pbkdf2(pw) !== ADMIN_DEMO_HASH) throw new Error('관리자 비밀번호가 올바르지 않습니다.');
+      admin = {email: ADMIN_NAME}; authFns.forEach(f => f(admin));
+    },
+    async adminSignOut(){ admin = null; authFns.forEach(f => f(admin)); },
+    isAdminUser: u => !!u,
+    async setPresent(map){ for (const [sid,v] of Object.entries(map)) s.students[sid].present = v; save(); },
+    async setCfg(p){ s.final = {...(s.final || DEFAULT_FINAL), ...p}; save(); },
+    async prepare(){
+      ROSTER.forEach(r => { if (!s.students[r.sid]) s.students[r.sid] = {name:r.name, group:r.group, registered:false, present:false, fprev:0}; else Object.assign(s.students[r.sid], {name:r.name, group:r.group}); });
+      s.final = {...DEFAULT_FINAL, ...(s.final || {}), roster: DEFAULT_FINAL.roster, groups: DEFAULT_FINAL.groups}; save();
+    },
+    async resetPin(sid){
+      for (const k of Object.keys(s.pins)) if (s.pins[k].sid === sid) delete s.pins[k];
+      s.students[sid].fprev = used(sid); s.students[sid].registered = false; save();
+    },
+    async resetAllPins(){
+      s.pins = {};
+      for (const sid of Object.keys(s.students)){ s.students[sid].fprev = used(sid); s.students[sid].registered = false; }
+      save();
+    },
+    async resetRound(){ s.finals = {}; Object.values(s.students).forEach(x => x.fprev = 0); if (s.final) s.final.open = false; save(); },
+    async wipeDemo(){ s = fresh(); save(); },
+    async getMidterm(){ return {evals: [], cfg: null}; }   // 데모에는 중간 평가 기록 없음
+  };
+}
+
+/* ---------------- Firebase 백엔드 ---------------- */
+async function makeFirebase(cfg){
+  const base = `https://www.gstatic.com/firebasejs/${FB_VER}`;
+  const [A, F, U] = await Promise.all([
+    import(`${base}/firebase-app.js`), import(`${base}/firebase-firestore.js`), import(`${base}/firebase-auth.js`)
+  ]);
+  const app = A.initializeApp(cfg);
+  const db = F.getFirestore(app);
+  const auth = U.getAuth(app);
+  const d = (...p) => F.doc(db, ...p);
+  const col = n => F.collection(db, n);
+  const wrap = fn => async (...a) => {
+    try { return await fn(...a); }
+    catch (e){
+      if (e && e.code === 'permission-denied') throw new Error('저장이 거부되었습니다. (평가 마감, 점수 규칙 위반, 수정 횟수 초과, 출석 미처리 또는 권한 문제)');
+      throw e;
+    }
+  };
+  const usedMap = async () => {
+    const evs = await F.getDocs(col('finals')); const m = {};
+    evs.forEach(x => { const e = x.data(); m[e.sid] = Math.max(m[e.sid] || 0, e.submitCount || 0); });
+    return m;
+  };
+  return {
+    mode:'firebase',
+    subStudents: fn => F.onSnapshot(col('students'), q => fn(q.docs.map(x => ({id:x.id, ...x.data()}))), e => console.error(e)),
+    subCfg: fn => F.onSnapshot(d('settings','final'), x => fn(x.exists() ? x.data() : null), e => console.error(e)),
+    subFinals: fn => F.onSnapshot(col('finals'), q => fn(q.docs.map(x => ({id:x.id, ...x.data()}))), e => console.error(e)),
+    pinExists: wrap(async key => (await F.getDoc(d('pins', key))).exists()),
+    register: wrap(async (sid, h) => {
+      const b = F.writeBatch(db);
+      b.set(d('pins', sid + '_' + h), {sid, h, createdAt: F.serverTimestamp()});
+      b.update(d('students', sid), {registered: true});
+      await b.commit();
+    }),
+    getEval: wrap(async key => { const x = await F.getDoc(d('finals', key)); return x.exists() ? x.data() : null; }),
+    saveEval: wrap(async (key, data) => { await F.setDoc(d('finals', key), {...data, submittedAt: F.serverTimestamp()}); }),
+    onAuth(fn){ U.onAuthStateChanged(auth, u => fn(u ? {email:u.email} : null)); },
+    async adminSignIn(pw){
+      try { await U.signInWithEmailAndPassword(auth, ADMIN_EMAIL, pw); }
+      catch (e){
+        const c = (e && e.code) || '';
+        console.error('[admin login]', c, e && e.message);
+        const tag = ` [코드: ${c || '알 수 없음'} · 입력 ${pw.length}자]`;
+        if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) throw new Error('관리자 비밀번호가 올바르지 않거나, Firebase Authentication 사용자 탭에 ' + ADMIN_EMAIL + ' 계정이 없습니다.' + tag);
+        if (/too-many-requests/.test(c)) throw new Error('시도가 너무 많습니다. 몇 분 뒤 다시 시도하세요.' + tag);
+        if (/operation-not-allowed/.test(c)) throw new Error('Firebase에서 이메일/비밀번호 로그인이 켜져 있지 않습니다.' + tag);
+        throw new Error('로그인 오류' + tag);
+      }
+    },
+    async adminSignOut(){ await U.signOut(auth); },
+    isAdminUser: u => !!u && u.email === ADMIN_EMAIL,
+    setPresent: wrap(async map => {
+      const b = F.writeBatch(db);
+      for (const [sid,v] of Object.entries(map)) b.update(d('students', sid), {present: v});
+      await b.commit();
+    }),
+    setCfg: wrap(async p => { await F.setDoc(d('settings','final'), p, {merge:true}); }),
+    prepare: wrap(async () => {
+      const [stus, cur] = await Promise.all([F.getDocs(col('students')), F.getDoc(d('settings','final'))]);
+      const have = new Set(stus.docs.map(x => x.id));
+      const b = F.writeBatch(db);
+      for (const r of ROSTER){
+        if (have.has(r.sid)) b.set(d('students', r.sid), {name:r.name, group:r.group}, {merge:true});
+        else b.set(d('students', r.sid), {name:r.name, group:r.group, registered:false, present:false, fprev:0});
+      }
+      b.set(d('settings','final'), {...DEFAULT_FINAL, ...(cur.exists() ? cur.data() : {}), roster: DEFAULT_FINAL.roster, groups: DEFAULT_FINAL.groups});
+      await b.commit();
+    }),
+    resetPin: wrap(async sid => {
+      const [pins, stu, used] = await Promise.all([F.getDocs(F.query(col('pins'), F.where('sid','==',sid))), F.getDoc(d('students', sid)), usedMap()]);
+      const b = F.writeBatch(db);
+      pins.forEach(x => b.delete(x.ref));
+      b.update(d('students', sid), {registered:false, fprev: Math.max(stu.data().fprev || 0, used[sid] || 0)});
+      await b.commit();
+    }),
+    resetAllPins: wrap(async () => {
+      const [pins, stus, used] = await Promise.all([F.getDocs(col('pins')), F.getDocs(col('students')), usedMap()]);
+      const b = F.writeBatch(db);
+      pins.forEach(x => b.delete(x.ref));
+      stus.forEach(x => b.update(x.ref, {registered:false, fprev: Math.max(x.data().fprev || 0, used[x.id] || 0)}));
+      await b.commit();
+    }),
+    getMidterm: wrap(async () => {
+      const [evs, ses] = await Promise.all([F.getDocs(col('evaluations')), F.getDoc(d('settings','session'))]);
+      return {evals: evs.docs.map(x => ({id:x.id, ...x.data()})), cfg: ses.exists() ? ses.data() : null};
+    }),
+    resetRound: wrap(async () => {
+      const evs = await F.getDocs(col('finals'));
+      const b = F.writeBatch(db);
+      evs.forEach(x => b.delete(x.ref));
+      ROSTER.forEach(r => b.update(d('students', r.sid), {fprev:0}));
+      b.set(d('settings','final'), {open:false}, {merge:true});
+      await b.commit();
+    })
+  };
+}
+
+/* ---------------- 상태 ---------------- */
+const state = {
+  students: [], cfg: null, cfgLoaded: false,
+  me: null, myEval: null, draft: null, editing: false,
+  authTab: 'first', form: {}, verified: null, msg: null, busy: false,
+  adminUser: undefined, finals: [], adminTab: 'present', evalSub: null, statView: 'person', mid: null
+};
+let api;
+const $app = document.getElementById('app');
+const C = () => ({...DEFAULT_FINAL, ...(state.cfg || {})});
+const stuById = id => state.students.find(s => s.id === id);
+const sortStu = l => l.sort((a,b) => idxOf(a.id) - idxOf(b.id));
+const blankDraft = () => ({t: zeros(4), p: zeros(N), c: zeros(N)});
+const draftOf = e => ({t: [...(e.t || zeros(4))], p: [...(e.p || zeros(N))], c: [...(e.c || zeros(N))]});
+
+let pending = false;
+const typing = () => { const a = document.activeElement; return a && $app.contains(a) && (a.tagName === 'SELECT' || (a.tagName === 'INPUT' && !['button','checkbox','radio'].includes(a.type))); };
+document.addEventListener('focusout', () => setTimeout(() => { if (pending && !typing()){ pending = false; render(); } }, 0));
+function render(force){
+  if (!force && typing()){ pending = true; return; }
+  const y = window.scrollY;
+  const isAdmin = location.hash === '#admin';
+  $app.innerHTML = (api && api.mode === 'demo' ? `<div class="demo">데모 모드 — 이 브라우저에만 저장됩니다.</div>` : '') +
+    (isAdmin ? viewAdmin() : (state.me ? viewStudent() : viewLogin()));
+  window.scrollTo(0, y);
+}
+const msgHtml = () => state.msg ? `<div class="msg ${state.msg.type}">${esc(state.msg.text)}</div>` : '';
+const fv = k => esc(state.form[k] || '');
+
+/* ---------------- 학생: 로그인 (중간 평가와 동일) ---------------- */
+function nameSelect(markRegistered){
+  const opts = GROUPS.map(g => {
+    const mem = state.students.filter(s => s.group === g);
+    if (!mem.length) return '';
+    return `<optgroup label="${g}조">${mem.map(s =>
+      `<option value="${s.id}" ${state.form.sid === s.id ? 'selected' : ''}>${esc(s.name)}${markRegistered && s.registered ? ' (PIN 등록됨)' : ''}</option>`).join('')}</optgroup>`;
+  }).join('');
+  return `<label for="in-name">이름</label>
+    <select id="in-name" data-f="sid" required>
+      <option value="" ${state.form.sid ? '' : 'selected'} disabled>이름을 선택하세요</option>${opts}
+    </select>`;
+}
+function viewLogin(){
+  const t = state.authTab;
+  const header = `<header class="top"><div class="in"><h1>${esc(C().title)}</h1></div></header>`;
+  const footer = `<footer><a href="#admin" class="admin-link">관리자 화면</a></footer>`;
+  if (!state.students.length) return header + `<div class="wrap"><div class="card"><p class="muted">학생 명단을 불러오는 중입니다… 계속 이 화면이면 교수님께 알려 주세요.</p></div>${footer}</div>`;
+  if (t === 'first' && state.verified){
+    const s = stuById(state.verified);
+    return header + `<div class="wrap"><div class="card">
+      <h2>${esc(s ? s.name : '')} 님, 본인 확인이 되었습니다 ✅</h2>
+      <p class="muted" style="margin:0">이제 앞으로 사용할 <b>PIN(숫자 4자리)</b>을 설정하세요.</p>
+      <form id="f-pin" autocomplete="off">
+        <label for="in-pin">PIN 설정 (숫자 4자리)</label>
+        <input id="in-pin" data-f="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" value="${fv('pin')}" required>
+        <label for="in-pin2">PIN 확인 (한 번 더)</label>
+        <input id="in-pin2" data-f="pin2" type="password" inputmode="numeric" maxlength="4" placeholder="••••" value="${fv('pin2')}" required>
+        <div class="msg info">다음부터는 <b>[다시 입장]</b>에서 <b>이름 선택 + PIN</b>으로 입장합니다. PIN을 꼭 기억해 두세요.</div>
+        <button class="primary block" type="submit" ${state.busy ? 'disabled' : ''}>PIN 등록하고 입장</button>
+        <button class="block" type="button" data-act="back-verify">← 이전으로</button>
+      </form>${msgHtml()}</div>${footer}</div>`;
+  }
+  return header + `
+  <div class="wrap">
+    <div class="card">
+      <div class="seg">
+        <button data-act="tab-auth" data-v="first" class="${t==='first'?'on':''}">처음 입장</button>
+        <button data-act="tab-auth" data-v="login" class="${t==='login'?'on':''}">다시 입장</button>
+      </div>
+      ${t === 'first' ? `
+      <form id="f-verify" autocomplete="off">
+        ${nameSelect(true)}
+        <label for="in-sid">아이디(학번)</label>
+        <input id="in-sid" data-f="id" type="text" inputmode="numeric" placeholder="8자리 학번" value="${fv('id')}" required>
+        <p class="muted" style="margin:10px 0 0">처음 한 번만 이름과 아이디(학번)로 본인을 확인한 뒤 PIN을 설정합니다. (기말 평가는 새 시스템이라 중간 평가 때의 PIN은 쓸 수 없습니다)</p>
+        <button class="primary block" type="submit" ${state.busy ? 'disabled' : ''}>다음 →</button>
+      </form>` : `
+      <form id="f-login" autocomplete="off">
+        ${nameSelect(false)}
+        <label for="in-pin">PIN (숫자 4자리)</label>
+        <input id="in-pin" data-f="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" value="${fv('pin')}" required>
+        <p class="muted" style="margin:10px 0 0">PIN을 잊었다면 교수님께 초기화를 요청하세요.</p>
+        <button class="primary block" type="submit" ${state.busy ? 'disabled' : ''}>입장</button>
+      </form>`}
+      ${msgHtml()}
+    </div>
+    ${footer}
+  </div>`;
+}
+const authFail = text => { state.msg = {type:'err', text}; state.busy = false; render(true); };
+function onVerify(){
+  const f = state.form, stu = stuById(f.sid);
+  if (!stu) return authFail('이름을 선택하세요.');
+  if ((f.id || '').trim() !== stu.id) return authFail('이름과 아이디(학번)가 일치하지 않습니다.');
+  if (stu.registered) return authFail('이미 PIN이 등록되어 있습니다. [다시 입장]에서 이름과 PIN으로 입장하세요.');
+  state.verified = stu.id; state.form.pin = ''; state.form.pin2 = ''; state.msg = null;
+  render(true);
+  setTimeout(() => { const p = document.getElementById('in-pin'); if (p) p.focus(); }, 0);
+}
+async function onSetPin(){
+  const sid = state.verified, pin = (state.form.pin || '').trim(), pin2 = (state.form.pin2 || '').trim();
+  if (!/^\d{4}$/.test(pin)) return authFail('PIN은 숫자 4자리입니다.');
+  if (pin !== pin2) { state.form.pin2 = ''; return authFail('PIN 확인이 일치하지 않습니다. 다시 입력하세요.'); }
+  state.busy = true; state.msg = null; render(true);
+  try {
+    const h = await pinHash(sid, pin);
+    await api.register(sid, h);
+    await enterAs(sid, sid + '_' + h, 'PIN이 등록되었습니다. 다음부터는 [다시 입장]에서 이름과 PIN으로 입장하세요.');
+  } catch (e){ authFail(e.message || String(e)); }
+}
+async function onLogin(){
+  const stu = stuById(state.form.sid), pin = (state.form.pin || '').trim();
+  if (!stu) return authFail('이름을 선택하세요.');
+  if (!/^\d{4}$/.test(pin)) return authFail('PIN은 숫자 4자리입니다.');
+  if (!stu.registered) return authFail('아직 PIN을 등록하지 않았습니다. [처음 입장]에서 이름과 아이디로 시작하세요.');
+  state.busy = true; state.msg = null; render(true);
+  try {
+    const key = stu.id + '_' + await pinHash(stu.id, pin);
+    if (await api.pinExists(key)) return await enterAs(stu.id, key);
+    state.form.pin = ''; authFail('PIN이 올바르지 않습니다.');
+  } catch (e){ authFail(e.message || String(e)); }
+}
+async function enterAs(sid, key, welcome){
+  state.me = {sid, key};
+  store.set('pe-session', JSON.stringify(state.me));
+  state.myEval = await api.getEval(key);
+  state.draft = state.myEval ? draftOf(state.myEval) : blankDraft();
+  state.editing = false; state.busy = false; state.verified = null; state.form = {};
+  state.msg = welcome ? {type:'ok', text:welcome} : null;
+  render(true);
+}
+
+/* ---------------- 학생: 기말 평가 ---------------- */
+const stepper = (part, i, v, max, min) => `
+  <div class="stepper">
+    <button data-act="step" data-part="${part}" data-i="${i}" data-d="-1" ${v <= min ? 'disabled' : ''} aria-label="1점 빼기">−</button>
+    <span class="sv">${v}<small>점</small></span>
+    <button data-act="step" data-part="${part}" data-i="${i}" data-d="1" ${v >= max ? 'disabled' : ''} aria-label="1점 더하기">+</button>
+  </div>`;
+const partMeter = (got, total, err) => `
+  <div class="pm"><span class="pm-num ${got === total && !err ? 'ok' : ''}">${got} / ${total}점</span>${err ? `<span class="pm-err">${esc(err)}</span>` : `<span class="pm-ok">✓ 완료</span>`}</div>`;
+
+function viewStudent(){
+  const me = stuById(state.me.sid);
+  if (!me) return `<div class="wrap"><p class="muted">불러오는 중…</p></div>`;
+  const c = C();
+  const used = state.myEval ? state.myEval.submitCount : (me.fprev || 0);
+  const left = c.maxSubmits - used;
+  const head = `
+  <header class="top"><div class="in">
+    <h1>${esc(c.title)}</h1>
+    <span class="who">${esc(me.name)} · ${me.group}조</span>
+    <button class="ghost" data-act="logout">로그아웃</button>
+  </div></header>`;
+  const status = `<span class="big-status ${c.open?'open':'closed'}">${c.open?'평가 진행 중':'평가 대기/마감'}</span>`;
+  let body;
+  if (!state.cfg){
+    body = `<div class="card"><h2>기말 평가 준비 중입니다</h2><p class="muted">교수님이 평가를 준비하면 이 화면이 자동으로 바뀝니다.</p></div>`;
+  } else if (!me.present){
+    body = `<div class="card"><h2>출석 처리 전입니다</h2>${status}
+      <p class="muted" style="margin-top:10px">출석한 학생만 평가에 참여합니다. 출석했는데 이 화면이 계속 보이면 교수님께 말씀해 주세요. (출석 처리되면 자동으로 바뀝니다)</p></div>`;
+  } else if (state.myEval && !state.editing){
+    body = viewSummary(me, c, left, status);
+  } else if (!state.myEval && left <= 0){
+    body = `<div class="card"><h2>제출이 이미 완료되었습니다</h2>
+      <p class="muted">설정 초기화 전에 제출·수정 가능 횟수(${c.maxSubmits}회)를 모두 사용했습니다. 이전에 제출한 평가는 그대로 집계됩니다.</p></div>`;
+  } else if (!c.open){
+    body = `<div class="card"><h2>평가 시작 전입니다</h2>${status}
+      <p class="muted" style="margin-top:10px">교수님이 평가를 시작하면 이 화면에 평가표가 자동으로 나타납니다. 새로고침하지 않아도 됩니다.</p>
+      ${rulesCard(c)}</div>`;
+  } else {
+    body = viewForm(me, c, used, left);
+  }
+  return head + `<div class="wrap">${body}</div>`;
+}
+function rulesCard(c){
+  return `<ol class="rules">
+    <li><b>다른 팀 평가</b> — 내 팀을 뺀 3개 팀에 <b>${c.teamTotal}점</b>을 모두 나눠 줍니다. 한 팀 ${c.teamMin ? c.teamMin + '~' : '최대 '}${c.teamMax}점.</li>
+    <li><b>팀원 기여도</b> — 같은 팀원(본인 제외)에게 <b>${c.peerTotal}점</b>을 모두 나눠 줍니다.</li>
+    <li><b>학기 기여도</b> — 본인을 뺀 ${c.classIncludeTeam ? '모든' : '다른 팀'} 학생에게 <b>${c.classTotal}점</b>을 모두 나눠 줍니다. 한 사람 최대 ${c.classMax}점.</li>
+  </ol>`;
+}
+function viewForm(me, c, used, left){
+  const d = state.draft, mi = idxOf(me.id), g = me.group;
+  const errs = validateFinal(me, c, d);
+  const isEdit = !!state.myEval || used > 0;
+  const mates = ROSTER.map((r,i) => ({...r, i})).filter(r => r.group === g && r.i !== mi);
+  const others = ROSTER.map((r,i) => ({...r, i})).filter(r => r.i !== mi && (c.classIncludeTeam || r.group !== g));
+  const sec = (n, title, got, total, err) => `<div class="sec-h"><span class="sec-n">${n}</span><div><h2>${title}</h2>${partMeter(got, total, err)}</div></div>`;
+  const tsum = sum(d.t), psum = sum(d.p), csum = sum(d.c);
+  const allOk = !firstErr(errs);
+  return `
+  <div class="meter">
+    <div class="trio">
+      <span class="${errs.t ? '' : 'done'}">① 팀 ${tsum}/${c.teamTotal}</span>
+      <span class="${errs.p ? '' : 'done'}">② 팀원 ${psum}/${c.peerTotal}</span>
+      <span class="${errs.c ? '' : 'done'}">③ 학기 ${csum}/${c.classTotal}</span>
+    </div>
+  </div>
+  <div class="card">
+    ${sec('①', '다른 팀 평가', tsum, c.teamTotal, errs.t)}
+    <p class="muted">최종 발표의 우수성을 기준으로, 내 팀(${g}조)을 뺀 3개 팀에 ${c.teamTotal}점을 나눠 주세요. 한 팀 ${c.teamMin}~${c.teamMax}점.</p>
+    ${GROUPS.filter(x => x !== g).map(x => `
+      <div class="grp g${x}"><div class="row-flex" style="justify-content:space-between">
+        <div><div class="gn"><span class="dot" style="background:var(--g${x})"></span>${x}조</div>
+        <div class="mem">${ROSTER.filter(r => r.group === x).map(r => esc(r.name)).join(', ')}</div></div>
+        ${stepper('t', x-1, d.t[x-1], c.teamMax, c.teamMin)}
+      </div></div>`).join('')}
+  </div>
+  <div class="card">
+    ${sec('②', '팀원 기여도', psum, c.peerTotal, errs.p)}
+    <p class="muted">프로젝트를 진행하며 기여도가 높았던 같은 팀원에게 ${c.peerTotal}점을 나눠 주세요.${mates.length === 1 ? ' (팀원이 한 명이라 10점을 모두 그 팀원에게 줍니다)' : ''}</p>
+    ${mates.map(r => `
+      <div class="prow"><span>${esc(r.name)}</span>${stepper('p', r.i, d.p[r.i], Math.min(c.peerMax, c.peerTotal), 0)}</div>`).join('')}
+  </div>
+  <div class="card">
+    ${sec('③', '학기 기여도', csum, c.classTotal, errs.c)}
+    <p class="muted">이번 학기 수업에서 기여도가 높았던 학생에게 ${c.classTotal}점을 나눠 주세요. 한 사람 최대 ${c.classMax}점이라 최소 ${Math.ceil(c.classTotal / c.classMax)}명에게 주게 됩니다. (예: 자료 공유, 질문·토론, 다른 팀 지원)</p>
+    ${GROUPS.map(x => {
+      const list = others.filter(r => r.group === x); if (!list.length) return '';
+      return `<div class="cgroup"><div class="cg-h"><span class="dot" style="background:var(--g${x})"></span>${x}조${x === g ? ' (우리 팀)' : ''}</div>
+        ${list.map(r => `<div class="crow"><span>${esc(r.name)}</span><div class="pills4">${Array.from({length: c.classMax + 1}, (_, v) =>
+          `<button data-act="cpick" data-i="${r.i}" data-v="${v}" class="${d.c[r.i] === v ? 'on' : ''}">${v}</button>`).join('')}</div></div>`).join('')}</div>`;
+    }).join('')}
+  </div>
+  <div class="card">
+    ${errs.gen ? `<div class="msg err" style="margin-top:0">${esc(errs.gen)}</div>` : (!allOk ? `<div class="msg info" style="margin-top:0">세 항목을 모두 완료하면 제출할 수 있습니다.</div>` : '')}
+    <button class="primary block" data-act="submit" ${!allOk || state.busy ? 'disabled' : ''}>${isEdit ? `수정 제출 (제출 후 남은 수정 ${left - 1}회)` : `제출하기 (제출 후 ${c.maxSubmits - 1}회까지 수정 가능)`}</button>
+    ${state.myEval ? `<button class="block" data-act="cancel-edit">수정 취소</button>` : ''}
+    ${msgHtml()}
+  </div>`;
+}
+function viewSummary(me, c, left, status){
+  const e = state.myEval, g = me.group;
+  const line = (a, b) => `<div class="summary-line"><span>${a}</span><b>${b}</b></div>`;
+  const named = arr => arr.map((v,i) => v > 0 ? line(esc(ROSTER[i].name) + ` <span class="muted">(${ROSTER[i].group}조)</span>`, v + '점') : '').join('');
+  return `<div class="card"><div class="row-flex" style="justify-content:space-between"><h2 style="margin:0">제출 완료 ✅</h2>${status}</div>
+    <p class="muted">제출 시각 ${fmtTime(e.submittedAt)} · 제출 ${e.submitCount}회 (최초 1 + 수정 ${e.submitCount-1})</p>
+    <h3 class="sh">① 다른 팀 평가</h3>${GROUPS.filter(x => x !== g).map(x => line(`<span class="dot" style="background:var(--g${x})"></span>${x}조`, e.t[x-1] + '점')).join('')}
+    <h3 class="sh">② 팀원 기여도</h3>${named(e.p)}
+    <h3 class="sh">③ 학기 기여도</h3>${named(e.c)}
+    ${c.open && left > 0 ? `<button class="block" data-act="edit">수정하기 (남은 수정 ${left}회)</button>` :
+      `<div class="msg info">${left <= 0 ? '수정 가능 횟수를 모두 사용했습니다.' : '평가가 마감되어 수정할 수 없습니다.'}</div>`}
+    ${msgHtml()}</div>`;
+}
+async function onSubmitEval(){
+  const me = stuById(state.me.sid), c = C(), d = state.draft;
+  const err = firstErr(validateFinal(me, c, d)); if (err){ state.msg = {type:'err', text:err}; return render(true); }
+  const used = state.myEval ? state.myEval.submitCount : (me.fprev || 0);
+  const tTxt = GROUPS.filter(x => x !== me.group).map(x => `${x}조 ${d.t[x-1]}`).join(', ');
+  if (!confirm(`① 다른 팀: ${tTxt}\n② 팀원·③ 학기 기여도 포함\n\n이대로 제출할까요?`)) return;
+  const data = {sid: me.id, idx: idxOf(me.id), group: me.group, t: [...d.t], p: [...d.p], c: [...d.c], submitCount: used + 1};
+  state.busy = true; render(true);
+  try {
+    await api.saveEval(state.me.key, data);
+    state.myEval = await api.getEval(state.me.key);
+    state.editing = false; state.msg = {type:'ok', text:'제출되었습니다. 감사합니다!'};
+  } catch (e){ state.msg = {type:'err', text:e.message || String(e)}; }
+  state.busy = false; render(true);
+}
+
+/* ---------------- 관리자: 집계 ---------------- */
+function latestEvals(){
+  const m = new Map();
+  for (const e of state.finals){
+    const p = m.get(e.sid);
+    if (!p || (toDate(e.submittedAt) || 0) > (toDate(p.submittedAt) || 0)) m.set(e.sid, e);
+  }
+  return m;
+}
+function computeStats(){
+  const c = C(), ev = latestEvals(), evs = [...ev.values()];
+  // ① 팀 결과: 평가자 1인당 평균
+  const teams = GROUPS.map(g => {
+    const vals = evs.filter(e => e.group !== g).map(e => e.t[g-1]);
+    const n = vals.length, s = sum(vals), mean = n ? s / n : 0;
+    const sd = n > 1 ? Math.sqrt(vals.reduce((a,b) => a + (b-mean)**2, 0) / (n-1)) : 0;
+    const eligible = state.students.filter(x => x.group !== g && x.present).length;
+    return {g, n, sum: s, mean, sd, eligible, min: n ? Math.min(...vals) : 0, max: n ? Math.max(...vals) : 0};
+  });
+  const topMean = Math.max(0, ...teams.map(t => t.mean));
+  const ranked = [...teams].sort((a,b) => b.mean - a.mean);
+  ranked.forEach((r,i) => r.rank = (i > 0 && Math.abs(r.mean - ranked[i-1].mean) < 1e-9) ? ranked[i-1].rank : i+1);
+  teams.forEach(t => t.norm = topMean ? t.mean / topMean : 0);
+  // ②③ 개인 결과
+  const people = ROSTER.map((r, i) => {
+    const mates = evs.filter(e => e.group === r.group && e.sid !== r.sid);
+    const peer = sum(mates.map(e => e.p[i]));
+    const cls = sum(evs.filter(e => e.sid !== r.sid).map(e => e.c[i]));
+    return {...r, i, peer, peerN: mates.length, cls, team: teams[r.group-1]};
+  });
+  GROUPS.forEach(g => {
+    const mem = people.filter(p => p.group === g);
+    const avg = mem.length ? sum(mem.map(p => p.peer)) / mem.length : 0;
+    mem.forEach(p => { p.peerAvg = avg; p.index = avg ? p.peer / avg : 0; });
+  });
+  const maxPeer = Math.max(0, ...people.map(p => p.peer));
+  const maxCls = Math.max(0, ...people.map(p => p.cls));
+  people.forEach(p => {
+    p.peerNorm = c.peerMode === 'index' ? Math.min(Math.max(p.index, 0.8), 1.2) / 1.2 : (maxPeer ? p.peer / maxPeer : 0);
+    p.clsNorm = maxCls ? p.cls / maxCls : 0;
+    p.score = c.wTeam * p.team.norm + c.wPeer * p.peerNorm + c.wClass * p.clsNorm;
+  });
+  const pr = [...people].sort((a,b) => b.score - a.score);
+  pr.forEach((p,i) => p.rank = (i > 0 && Math.abs(p.score - pr[i-1].score) < 1e-9) ? pr[i-1].rank : i+1);
+  return {teams, people, ev, maxPeer, maxCls};
+}
+
+/* ---------------- 관리자: 화면 ---------------- */
+function viewAdmin(){
+  const u = state.adminUser, c = C();
+  const head = (extra='') => `<header class="top"><div class="in"><h1>관리자 · ${esc(c.title)}</h1>${extra}</div></header>`;
+  if (u === undefined) return head() + `<div class="wrap"><p class="muted">확인 중…</p></div>`;
+  if (!u) return head() + `<div class="wrap"><div class="card"><h2>관리자 로그인</h2>
+    <form id="f-admin" autocomplete="off">
+      <label for="ad-name">관리자 이름</label>
+      <input id="ad-name" data-f="adName" type="text" value="${fv('adName')}" placeholder="관리자 이름" required>
+      <label for="ad-pw">비밀번호</label>
+      <input id="ad-pw" data-f="adPw" type="password" value="${fv('adPw')}" placeholder="비밀번호" required>
+      <button class="primary block" type="submit" ${state.busy ? 'disabled' : ''}>${state.busy ? '확인 중…' : '로그인'}</button>
+    </form>${msgHtml()}</div>
+    <footer><a href="#">← 학생 화면</a></footer></div>`;
+  if (!api.isAdminUser(u)) return head(`<button class="ghost" data-act="admin-out">로그아웃</button>`) +
+    `<div class="wrap"><div class="card"><h2>권한 없음</h2><p class="muted">${esc(u.email)} 계정은 관리자가 아닙니다.</p></div></div>`;
+  const hdr = head(`<span class="who">${esc(u.email)}</span><button class="ghost" data-act="admin-out">로그아웃</button>`);
+  if (!state.cfg || !state.students.length){
+    return hdr + `<div class="wrap wide"><div class="card"><h2>기말 평가 준비</h2>
+      <p class="muted">기말 평가 설정(다른 팀 25점·팀원 10점·학기 10점)과 명단(${N}명, 4개 조)을 등록합니다. 학생들은 [처음 입장]에서 이름·학번 확인 후 PIN을 새로 설정합니다.</p>
+      <button class="primary block" data-act="prepare">기말 평가 준비</button>${msgHtml()}</div>
+      <footer><a href="#">학생 화면 보기</a></footer></div>`;
+  }
+  const t = state.adminTab;
+  const tabs = `<div class="tabs">${[['present','출석'],['status','제출 현황'],['stats','결과 통계'],['settings','설정'],['mid','중간 평가 결과']]
+    .map(([k,l]) => `<button data-act="atab" data-v="${k}" class="${t===k?'on':''}">${l}</button>`).join('')}</div>`;
+  const openBar = `<div class="card row-flex" style="justify-content:space-between">
+    <span class="big-status ${c.open?'open':'closed'}">${c.open ? '● 평가 진행 중' : '○ 평가 닫힘'}</span>
+    <button class="${c.open ? 'danger' : 'primary'}" data-act="toggle-open">${c.open ? '평가 마감하기' : '평가 시작하기'}</button></div>`;
+  const body = t === 'present' ? adminPresent() : t === 'status' ? adminStatus() : t === 'stats' ? adminStats() : t === 'mid' ? adminMid() : adminSettings();
+  return hdr + `<div class="wrap wide">${openBar}${tabs}${msgHtml()}${body}<footer><a href="#">학생 화면 보기</a></footer></div>`;
+}
+function adminPresent(){
+  const n = state.students.filter(s => s.present).length;
+  return `<div class="card">
+    <div class="row-flex" style="justify-content:space-between"><h2 style="margin:0">출석 체크</h2><span class="muted">출석 ${n} / ${state.students.length}명</span></div>
+    <div class="row-flex" style="margin:12px 0">
+      <button class="primary sm" data-act="present-all" data-v="1">전원 출석</button>
+      <button class="sm" data-act="present-all" data-v="0">전원 결석</button>
+      <span class="muted">출석한 학생만 평가에 참여합니다. 결석생도 다른 학생의 평가는 받습니다.</span>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>조</th><th>이름</th><th class="hide-sm">학번</th><th>상태</th><th></th></tr></thead>
+      <tbody>${state.students.map(s => `<tr>
+        <td><span class="dot" style="background:var(--g${s.group})"></span>${s.group}</td><td>${esc(s.name)}</td><td class="hide-sm muted">${s.id}</td>
+        <td>${s.present ? '<span class="badge ok">출석</span>' : '<span class="badge">결석</span>'}</td>
+        <td class="row-flex"><button class="sm" data-act="present-one" data-sid="${s.id}" data-v="1" ${s.present ? 'disabled' : ''}>출석</button><button class="sm" data-act="present-one" data-sid="${s.id}" data-v="0" ${!s.present ? 'disabled' : ''}>결석</button></td>
+      </tr>`).join('')}</tbody></table></div></div>`;
+}
+function adminStatus(){
+  const ev = latestEvals(), c = C();
+  const elig = state.students.filter(s => s.present);
+  const done = elig.filter(s => ev.has(s.id)).length;
+  return `<div class="kpis">
+      <div class="kpi"><div class="v">${done} / ${elig.length}</div><div class="l">제출 / 평가 대상(출석)</div></div>
+      <div class="kpi"><div class="v">${state.students.filter(s => s.registered).length}</div><div class="l">PIN 등록 학생</div></div>
+      <div class="kpi"><div class="v">${elig.length - done}</div><div class="l">미제출</div></div>
+    </div>
+    <div class="card"><div class="row-flex" style="justify-content:space-between"><h2 style="margin:0">학생별 상태 · 설정 초기화</h2>
+      <button class="sm danger" data-act="reset-all-pins">전체 학생 설정 초기화</button></div>
+    <div class="tbl" style="margin-top:10px"><table>
+    <thead><tr><th>조</th><th>이름</th><th>출석</th><th>PIN</th><th>제출</th><th class="hide-sm">최근 제출</th><th></th></tr></thead>
+    <tbody>${state.students.map(s => { const e = ev.get(s.id); return `<tr>
+      <td><span class="dot" style="background:var(--g${s.group})"></span>${s.group}</td><td>${esc(s.name)}</td>
+      <td>${s.present ? '<span class="badge ok">출석</span>' : '<span class="badge">결석</span>'}</td>
+      <td>${s.registered ? '<span class="badge ok">등록</span>' : '<span class="badge">미등록</span>'}</td>
+      <td>${!s.present ? '<span class="badge">대상 아님</span>' : e ? `<span class="badge ok">제출 ${e.submitCount}/${c.maxSubmits}</span>` : '<span class="badge warn">미제출</span>'}</td>
+      <td class="hide-sm muted">${e ? fmtTime(e.submittedAt) : '-'}</td>
+      <td>${s.registered ? `<button class="sm danger" data-act="reset-pin" data-sid="${s.id}">설정 초기화</button>` : ''}</td>
+    </tr>`; }).join('')}</tbody></table></div>
+    <p class="muted">설정 초기화를 하면 해당 학생의 PIN이 삭제되어 처음 입장 상태로 돌아갑니다. 이미 제출한 평가와 사용한 수정 횟수는 유지됩니다.</p></div>`;
+}
+function adminStats(){
+  const c = C(), {teams, people, ev, maxPeer, maxCls} = computeStats();
+  const v = state.statView;
+  const W = 560, rowH = 40, padL = 48, padR = 64, H = teams.length * rowH + 10;
+  const maxMean = Math.max(c.teamMax / 2, ...teams.map(t => t.mean)) || 1;
+  const bars = teams.map((r,i) => {
+    const w = (W - padL - padR) * r.mean / maxMean, y = 6 + i * rowH;
+    return `<text x="0" y="${y+21}" font-size="14" fill="currentColor">${r.g}조</text>
+      <rect x="${padL}" y="${y+6}" width="${Math.max(w,1)}" height="22" rx="5" fill="var(--g${r.g})"></rect>
+      <text x="${padL + w + 8}" y="${y+22}" font-size="14" font-weight="700" fill="currentColor">${f2(r.mean)}</text>`;
+  }).join('');
+  const seg = `<div class="tabs">${[['person','개인 결과'],['team','팀 결과'],['raw','원자료']].map(([k,l]) => `<button data-act="sview" data-v="${k}" class="${v===k?'on':''}">${l}</button>`).join('')}
+    <button class="sm" data-act="csv" style="margin-left:auto">CSV 다운로드</button></div>`;
+  const kpi = `<div class="kpis"><div class="kpi"><div class="v">${ev.size}</div><div class="l">집계된 평가자 수</div></div>
+    <div class="kpi"><div class="v">${c.wTeam} : ${c.wPeer} : ${c.wClass}</div><div class="l">환산 가중치 (팀 : 팀원 : 학기)</div></div>
+    <div class="kpi"><div class="v">${c.peerMode === 'index' ? '지수' : '원점수'}</div><div class="l">② 팀원 기여 환산 방식</div></div></div>`;
+  let out = '';
+  if (v === 'team'){
+    out = `<div class="card"><h2>① 팀 결과 <span class="muted">(평가자 1인당 평균 기준 순위)</span></h2>
+      <div class="tbl"><table><thead><tr><th>순위</th><th>팀</th><th class="n">평가 수</th><th class="n">합계</th><th class="n">평균</th><th class="n">표준편차</th><th class="n">최소~최대</th><th class="n">환산(최고 팀=1)</th></tr></thead>
+      <tbody>${[...teams].sort((a,b) => a.rank - b.rank).map(r => `<tr><td><b>${r.n ? r.rank : '-'}</b></td><td><span class="dot" style="background:var(--g${r.g})"></span>${r.g}조</td>
+        <td class="n">${r.n} / ${r.eligible}</td><td class="n">${r.sum}</td><td class="n"><b>${f2(r.mean)}</b></td><td class="n">${f2(r.sd)}</td><td class="n">${r.n ? `${r.min}~${r.max}` : '-'}</td><td class="n">${f2(r.norm)}</td></tr>`).join('')}</tbody></table></div>
+      <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;color:var(--ink);margin-top:12px" role="img" aria-label="팀별 평균 점수">${bars}</svg>
+      <p class="muted">평가 수 = 실제 제출 수 / 평가 가능 인원(다른 팀 출석 학생). 팀 인원이 달라 합계보다 평균으로 비교합니다.</p></div>`;
+  } else if (v === 'raw'){
+    const evs = [...ev.values()].sort((a,b) => a.idx - b.idx);
+    out = `<div class="card"><h2>원자료 <span class="muted">(평가자가 준 점수)</span></h2><div class="tbl"><table class="matrix">
+      <thead><tr><th>평가자</th><th>팀</th>${GROUPS.map(g => `<th class="n">①${g}조</th>`).join('')}<th>② 팀원 기여</th><th>③ 학기 기여</th><th class="n">제출</th></tr></thead>
+      <tbody>${evs.length ? evs.map(e => `<tr><td>${esc(ROSTER[e.idx].name)}</td><td>${e.group}조</td>
+        ${GROUPS.map(g => g === e.group ? '<td class="n z">—</td>' : `<td class="n">${e.t[g-1]}</td>`).join('')}
+        <td>${e.p.map((x,i) => x ? `${esc(ROSTER[i].name)} ${x}` : '').filter(Boolean).join(', ')}</td>
+        <td>${e.c.map((x,i) => x ? `${esc(ROSTER[i].name)} ${x}` : '').filter(Boolean).join(', ')}</td>
+        <td class="n">${e.submitCount}</td></tr>`).join('') : `<tr><td colspan="9" class="muted">아직 제출된 평가가 없습니다.</td></tr>`}</tbody></table></div></div>`;
+  } else {
+    out = `<div class="card"><h2>개인 결과 <span class="muted">(100점 만점 환산)</span></h2><div class="tbl"><table>
+      <thead><tr><th>순위</th><th>이름</th><th>팀</th><th class="n">① 팀 평균</th><th class="n">② 받은 점수</th><th class="n hide-sm">② 평가자</th><th class="n">② 지수</th><th class="n">③ 받은 점수</th><th class="n">환산 점수</th></tr></thead>
+      <tbody>${[...people].sort((a,b) => a.rank - b.rank).map(p => `<tr><td><b>${ev.size ? p.rank : '-'}</b></td><td>${esc(p.name)}</td>
+        <td><span class="dot" style="background:var(--g${p.group})"></span>${p.group}</td><td class="n">${f2(p.team.mean)}</td>
+        <td class="n">${p.peer}</td><td class="n hide-sm">${p.peerN}</td><td class="n">${p.peerAvg ? f2(p.index) : '-'}</td><td class="n">${p.cls}</td><td class="n"><b>${f2(p.score)}</b></td></tr>`).join('')}</tbody></table></div>
+      <p class="muted">환산 점수 = ${c.wTeam} × (팀 평균 ÷ 최고 팀 평균) + ${c.wPeer} × ${c.peerMode === 'index' ? '(기여 지수를 0.8~1.2로 제한 ÷ 1.2)' : `(② 받은 점수 ÷ 반 최고 ${maxPeer}점)`} + ${c.wClass} × (③ 받은 점수 ÷ 반 최고 ${maxCls}점). 기말고사 40% 반영 시 0.4를 곱하면 됩니다.<br>
+      ② 지수 = 받은 점수 ÷ 같은 팀원들이 받은 점수의 평균(1.0 = 팀 평균). 팀 인원(4·3·3·2명)에 따라 받을 수 있는 최대 점수가 달라 참고용으로 함께 표시합니다.</p></div>`;
+  }
+  return kpi + seg + out;
+}
+function adminSettings(){
+  const c = C();
+  const num = (id, val, min, max) => `<input type="number" id="${id}" min="${min}" max="${max}" value="${val}">`;
+  const row = (t, dsc, ctl) => `<div class="switch"><div><div class="t">${t}</div>${dsc ? `<div class="d">${dsc}</div>` : ''}</div>${ctl}</div>`;
+  return `<div class="card"><h2>평가 설정</h2>
+    ${row('평가 제목', '', `<input type="text" id="set-title" value="${esc(c.title)}" style="max-width:420px">`)}
+    ${row('수정 가능 횟수', '최초 제출 이후 수정할 수 있는 횟수', num('set-edits', c.maxSubmits - 1, 0, 10))}
+    <h3 class="sh">① 다른 팀 평가</h3>
+    ${row('배분 점수', '', num('set-teamTotal', c.teamTotal, 1, 100))}
+    ${row('한 팀 최소', '', num('set-teamMin', c.teamMin, 0, 100))}
+    ${row('한 팀 최대', '', num('set-teamMax', c.teamMax, 1, 100))}
+    <h3 class="sh">② 팀원 기여도</h3>
+    ${row('배분 점수', '', num('set-peerTotal', c.peerTotal, 1, 100))}
+    ${row('한 사람 최대', '배분 점수와 같으면 상한 없음', num('set-peerMax', c.peerMax, 1, 100))}
+    ${row('성적 환산 방식', '원점수: 받은 점수 그대로 / 지수: 팀 평균 대비(0.8~1.2)', `<select id="set-peerMode"><option value="raw" ${c.peerMode==='raw'?'selected':''}>원점수</option><option value="index" ${c.peerMode==='index'?'selected':''}>지수</option></select>`)}
+    <h3 class="sh">③ 학기 기여도</h3>
+    ${row('배분 점수', '', num('set-classTotal', c.classTotal, 1, 100))}
+    ${row('한 사람 최대', '', num('set-classMax', c.classMax, 1, 100))}
+    ${row('같은 팀원에게도 줄 수 있음', '', `<input type="checkbox" id="set-classIncludeTeam" ${c.classIncludeTeam ? 'checked' : ''} style="width:22px;height:22px">`)}
+    <h3 class="sh">성적 환산 가중치 (%)</h3>
+    ${row('① 팀 결과물', '', num('set-wTeam', c.wTeam, 0, 100))}
+    ${row('② 팀원 기여', '', num('set-wPeer', c.wPeer, 0, 100))}
+    ${row('③ 학기 기여', '', num('set-wClass', c.wClass, 0, 100))}
+    <button class="primary block" data-act="save-settings">설정 저장</button></div>
+  <div class="card"><h2>평가 기록 초기화</h2>
+    <p class="muted">기말 평가의 모든 제출 기록과 수정 횟수를 지우고 평가를 닫습니다. 학생 PIN과 출석은 유지됩니다. 먼저 결과 통계에서 CSV를 내려받아 두세요.</p>
+    <button class="danger" data-act="reset-round">기말 평가 기록 전체 초기화</button>
+    ${api.mode === 'demo' ? `<button class="danger" data-act="wipe-demo" style="margin-left:6px">데모 데이터 완전 초기화</button>` : ''}</div>`;
+}
+function downloadCsv(){
+  const c = C(), {teams, people, ev} = computeStats();
+  const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+  const L = [];
+  L.push(['[개인 결과]'].map(q).join(','));
+  L.push(['순위','학번','이름','팀','①팀 평균','①팀 환산','②받은 점수','②평가자 수','②기여 지수','③받은 점수','환산 점수(100)','기말 40% 반영'].map(q).join(','));
+  [...people].sort((a,b) => a.rank - b.rank).forEach(p => L.push([p.rank, p.sid, p.name, p.group, f2(p.team.mean), f2(p.team.norm), p.peer, p.peerN, f2(p.index), p.cls, f2(p.score), f2(p.score * 0.4)].map(q).join(',')));
+  L.push('');
+  L.push(['[팀 결과]'].map(q).join(','));
+  L.push(['순위','팀','평가 수','합계','평균','표준편차','최소','최대','환산'].map(q).join(','));
+  [...teams].sort((a,b) => a.rank - b.rank).forEach(r => L.push([r.rank, r.g, r.n, r.sum, f2(r.mean), f2(r.sd), r.min, r.max, f2(r.norm)].map(q).join(',')));
+  L.push('');
+  L.push(['[원자료]'].map(q).join(','));
+  L.push(['평가자 학번','평가자','팀', ...GROUPS.map(g => `①${g}조`), ...ROSTER.map(r => `②${r.name}`), ...ROSTER.map(r => `③${r.name}`), '제출 횟수','최근 제출'].map(q).join(','));
+  [...ev.values()].sort((a,b) => a.idx - b.idx).forEach(e => L.push([e.sid, ROSTER[e.idx].name, e.group, ...e.t, ...e.p, ...e.c, e.submitCount, fmtTime(e.submittedAt)].map(q).join(',')));
+  L.push('');
+  L.push([`가중치 ${c.wTeam}:${c.wPeer}:${c.wClass}, ② 환산 방식 ${c.peerMode === 'index' ? '지수(0.8~1.2)' : '원점수'}`].map(q).join(','));
+  const blob = new Blob(['\ufeff' + L.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `기말_동료평가_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------------- 관리자: 중간 평가 결과 (2026-10, 읽기 전용) ---------------- */
+function midStats(){
+  const m = new Map();
+  for (const e of (state.mid ? state.mid.evals : [])){
+    const p = m.get(e.sid);
+    if (!p || (toDate(e.submittedAt) || 0) > (toDate(p.submittedAt) || 0)) m.set(e.sid, e);
+  }
+  const evs = [...m.values()].sort((a,b) => idxOf(a.sid) - idxOf(b.sid));
+  const sc = (e, g) => e['s' + g] || 0;
+  const teams = GROUPS.map(g => {
+    const rows = evs.filter(e => e.group !== g);
+    const vals = rows.map(e => sc(e, g)), ratios = rows.map(e => e.credit > 0 ? sc(e, g) / e.credit : 0);
+    const n = vals.length, s = sum(vals), mean = n ? s / n : 0;
+    const sd = n > 1 ? Math.sqrt(vals.reduce((a,b) => a + (b-mean)**2, 0) / (n-1)) : 0;
+    return {g, n, sum: s, mean, sd, ratio: n ? sum(ratios) / n : 0, min: n ? Math.min(...vals) : 0, max: n ? Math.max(...vals) : 0};
+  });
+  const ranked = [...teams].sort((a,b) => b.mean - a.mean);
+  ranked.forEach((r,i) => r.rank = (i > 0 && Math.abs(r.mean - ranked[i-1].mean) < 1e-9) ? ranked[i-1].rank : i+1);
+  return {evs, teams, sc};
+}
+function adminMid(){
+  if (!state.mid) return `<div class="card"><p class="muted">중간 평가 기록을 불러오는 중…</p></div>`;
+  const {evs, teams, sc} = midStats();
+  const mc = state.mid.cfg || {};
+  const nm = sid => { const i = idxOf(sid); return i >= 0 ? ROSTER[i].name : sid; };
+  if (!evs.length) return `<div class="card"><h2>중간 평가 결과</h2><p class="muted">저장된 중간 평가 기록이 없습니다.${api.mode === 'demo' ? ' (데모 모드에는 중간 평가 기록이 없습니다)' : ' 중간 평가 후 "평가 기록 전체 초기화"를 했다면 기록이 지워졌을 수 있습니다. 그때 내려받은 CSV를 확인하세요.'}</p></div>`;
+  return `<div class="card"><div class="row-flex" style="justify-content:space-between"><h2 style="margin:0">중간 평가 결과 <span class="muted">(${esc(mc.title || '프로젝트 기획안 발표')} · 읽기 전용)</span></h2>
+      <div class="row-flex"><button class="sm" data-act="mid-reload">새로 불러오기</button><button class="sm" data-act="csv-mid">CSV 다운로드</button></div></div>
+    <p class="muted">평가자 ${evs.length}명 · 한 조 최대 ${mc.maxPerGroup ?? 7}점 · 평가자 1인당 평균 기준 순위</p>
+    <div class="tbl"><table><thead><tr><th>순위</th><th>조</th><th class="n">평가 수</th><th class="n">합계</th><th class="n">평균</th><th class="n">표준편차</th><th class="n">최소~최대</th><th class="n">credit 대비 비율</th></tr></thead>
+    <tbody>${[...teams].sort((a,b) => a.rank - b.rank).map(r => `<tr><td><b>${r.n ? r.rank : '-'}</b></td><td><span class="dot" style="background:var(--g${r.g})"></span>${r.g}조</td>
+      <td class="n">${r.n}</td><td class="n">${r.sum}</td><td class="n"><b>${f2(r.mean)}</b></td><td class="n">${f2(r.sd)}</td><td class="n">${r.n ? `${r.min}~${r.max}` : '-'}</td><td class="n">${(r.ratio*100).toFixed(1)}%</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h2>평가자 × 조 <span class="muted">(평가자가 준 점수)</span></h2><div class="tbl"><table class="matrix">
+    <thead><tr><th>평가자</th><th>소속</th><th class="n">credit</th>${GROUPS.map(g => `<th class="n">${g}조</th>`).join('')}<th class="n">합계</th><th class="n">제출</th><th class="hide-sm">최근 제출</th></tr></thead>
+    <tbody>${evs.map(e => `<tr><td>${esc(nm(e.sid))}</td><td>${e.group}조</td><td class="n">${e.credit}</td>
+      ${GROUPS.map(g => g === e.group ? '<td class="n z">—</td>' : `<td class="n">${sc(e, g)}</td>`).join('')}
+      <td class="n"><b>${e.total}</b></td><td class="n">${e.submitCount}</td><td class="hide-sm muted">${fmtTime(e.submittedAt)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function downloadMidCsv(){
+  const {evs, teams, sc} = midStats();
+  const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+  const L = [];
+  L.push(['[중간 평가 조별 결과]'].map(q).join(','));
+  L.push(['순위','조','평가 수','합계','평균','표준편차','최소','최대','credit 대비 비율'].map(q).join(','));
+  [...teams].sort((a,b) => a.rank - b.rank).forEach(r => L.push([r.rank, r.g, r.n, r.sum, f2(r.mean), f2(r.sd), r.min, r.max, (r.ratio*100).toFixed(1)+'%'].map(q).join(',')));
+  L.push('');
+  L.push(['[평가자별 점수]'].map(q).join(','));
+  L.push(['학번','이름','소속조','credit','1조','2조','3조','4조','합계','제출횟수','최근제출'].map(q).join(','));
+  evs.forEach(e => { const i = idxOf(e.sid); L.push([e.sid, i >= 0 ? ROSTER[i].name : '', e.group, e.credit, ...GROUPS.map(g => g === e.group ? '-' : sc(e, g)), e.total, e.submitCount, fmtTime(e.submittedAt)].map(q).join(',')); });
+  const blob = new Blob(['\ufeff' + L.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `중간_동료평가_결과.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function onAdminLogin(){
+  const name = (state.form.adName || '').trim(), pw = state.form.adPw || '';
+  if (name.replace(/\s+/g,'') !== ADMIN_NAME) return authFail('관리자 이름 또는 비밀번호가 올바르지 않습니다.');
+  if (!pw) return authFail('비밀번호를 입력하세요.');
+  state.busy = true; state.msg = null; render(true);
+  try { await api.adminSignIn(pw); state.form = {}; state.busy = false; state.msg = null; render(true); }
+  catch (e){ state.form.adPw = ''; authFail(e.message || String(e)); }
+}
+
+/* ---------------- 이벤트 ---------------- */
+const flash = (type, text) => { state.msg = {type, text}; render(true); if (type === 'ok') setTimeout(() => { if (state.msg && state.msg.text === text){ state.msg = null; render(); } }, 2500); };
+const guard = fn => async (...a) => { try { await fn(...a); } catch (e){ flash('err', e.message || String(e)); } };
+$app.addEventListener('submit', e => {
+  const id = e.target.id;
+  if (!['f-verify','f-pin','f-login','f-admin'].includes(id)) return;
+  e.preventDefault();
+  ({'f-verify': onVerify, 'f-pin': onSetPin, 'f-login': onLogin, 'f-admin': onAdminLogin})[id]();
+});
+const syncForm = e => { const k = e.target.dataset && e.target.dataset.f; if (k) state.form[k] = e.target.value; };
+$app.addEventListener('input', syncForm);
+$app.addEventListener('change', syncForm);
+$app.addEventListener('click', guard(async e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const act = b.dataset.act, v = b.dataset.v, c = C();
+  switch (act){
+    case 'tab-auth': state.authTab = v; state.verified = null; state.form = {sid: state.form.sid}; state.msg = null; render(true); break;
+    case 'back-verify': state.verified = null; state.form.pin = ''; state.form.pin2 = ''; state.msg = null; render(true); break;
+    case 'step': {
+      const part = b.dataset.part, i = +b.dataset.i, dlt = +b.dataset.d;
+      const max = part === 't' ? c.teamMax : Math.min(c.peerMax, c.peerTotal), min = part === 't' ? c.teamMin : 0;
+      state.draft[part][i] = Math.max(min, Math.min(max, state.draft[part][i] + dlt)); state.msg = null; render(true); break;
+    }
+    case 'cpick': state.draft.c[+b.dataset.i] = +v; state.msg = null; render(true); break;
+    case 'submit': await onSubmitEval(); break;
+    case 'edit': state.editing = true; state.draft = draftOf(state.myEval); state.msg = null; render(true); break;
+    case 'cancel-edit': state.editing = false; state.msg = null; render(true); break;
+    case 'logout': store.del('pe-session'); state.me = null; state.myEval = null; state.draft = null; state.form = {}; state.authTab = 'login'; state.msg = null; render(true); break;
+    case 'admin-out': await api.adminSignOut(); state.form = {}; break;
+    case 'atab':
+      state.adminTab = v; state.msg = null; render(true);
+      if (v === 'mid'){ state.mid = await api.getMidterm(); render(true); }
+      break;
+    case 'mid-reload': state.mid = null; render(true); state.mid = await api.getMidterm(); render(true); break;
+    case 'sview': state.statView = v; render(true); break;
+    case 'prepare': await api.prepare(); flash('ok', '기말 평가를 준비했습니다. 출석 체크 후 평가를 시작하세요.'); break;
+    case 'toggle-open': {
+      const open = !c.open;
+      if (!open && !confirm('평가를 마감할까요? 학생들은 더 이상 제출·수정할 수 없습니다.')) return;
+      await api.setCfg({open}); flash('ok', open ? '평가를 시작했습니다.' : '평가를 마감했습니다.'); break;
+    }
+    case 'present-all': {
+      const val = v === '1';
+      if (!confirm(`전원을 ${val ? '출석' : '결석'}으로 설정할까요?`)) return;
+      await api.setPresent(Object.fromEntries(state.students.map(s => [s.id, val]))); flash('ok', `전원 ${val ? '출석' : '결석'}으로 설정했습니다.`); break;
+    }
+    case 'present-one': await api.setPresent({[b.dataset.sid]: v === '1'}); break;
+    case 'reset-pin': {
+      const s = stuById(b.dataset.sid);
+      if (!confirm(`${s.name} 학생의 설정을 초기화할까요?\n학생은 처음 입장(이름·아이디 확인 → PIN 설정)부터 다시 합니다.`)) return;
+      await api.resetPin(s.id); flash('ok', `${s.name} 학생의 설정을 초기화했습니다.`); break;
+    }
+    case 'reset-all-pins':
+      if (!confirm('전체 학생의 설정(PIN)을 초기화할까요?\n모든 학생이 처음 입장 상태로 돌아갑니다. 제출한 평가와 출석은 유지됩니다.')) return;
+      await api.resetAllPins(); flash('ok', '전체 학생의 설정을 초기화했습니다.'); break;
+    case 'save-settings': {
+      const n = id => Math.round(+document.getElementById(id).value);
+      const p = {
+        title: document.getElementById('set-title').value.trim() || DEFAULT_FINAL.title,
+        maxSubmits: Math.max(0, Math.min(10, n('set-edits'))) + 1,
+        teamTotal: n('set-teamTotal'), teamMin: n('set-teamMin'), teamMax: n('set-teamMax'),
+        peerTotal: n('set-peerTotal'), peerMax: n('set-peerMax'), peerMode: document.getElementById('set-peerMode').value,
+        classTotal: n('set-classTotal'), classMax: n('set-classMax'), classIncludeTeam: document.getElementById('set-classIncludeTeam').checked,
+        wTeam: n('set-wTeam'), wPeer: n('set-wPeer'), wClass: n('set-wClass')
+      };
+      if (Object.values(p).some(x => typeof x === 'number' && !Number.isFinite(x))) return flash('err', '숫자를 확인하세요.');
+      if (p.teamMin * 3 > p.teamTotal || p.teamMax * 3 < p.teamTotal || p.teamMin > p.teamMax) return flash('err', `① 한 팀 ${p.teamMin}~${p.teamMax}점으로는 3개 팀에 ${p.teamTotal}점을 배분할 수 없습니다.`);
+      if (p.classMax * 8 < p.classTotal) return flash('err', '③ 한 사람 최대 점수가 너무 작습니다.');
+      if (p.wTeam + p.wPeer + p.wClass !== 100) return flash('err', `가중치 합계가 ${p.wTeam + p.wPeer + p.wClass}입니다. 100이 되게 하세요.`);
+      await api.setCfg(p); flash('ok', '설정을 저장했습니다.'); break;
+    }
+    case 'reset-round':
+      if (!confirm('기말 평가의 모든 제출 기록을 삭제할까요? 되돌릴 수 없습니다.')) return;
+      await api.resetRound(); flash('ok', '기말 평가 기록을 초기화했습니다.'); break;
+    case 'wipe-demo':
+      if (!confirm('데모 데이터를 모두 지울까요?')) return;
+      await api.wipeDemo(); store.del('pe-session'); state.me = null; flash('ok', '데모 데이터를 초기화했습니다.'); break;
+    case 'csv': downloadCsv(); break;
+    case 'csv-mid': downloadMidCsv(); break;
+  }
+}));
+
+/* ---------------- 시작 ---------------- */
+async function boot(){
+  if (location.hash){ try { history.replaceState(null, '', location.pathname + location.search); } catch { location.hash = ''; } }
+  try { api = FIREBASE_CONFIG ? await makeFirebase(FIREBASE_CONFIG) : makeMock(); }
+  catch (e){ $app.innerHTML = `<div class="wrap"><div class="card"><h2>연결 오류</h2><p class="muted">${esc(e.message || e)}</p></div></div>`; return; }
+  api.subStudents(l => {
+    state.students = sortStu(l);
+    const meS = state.me && stuById(state.me.sid);
+    if (state.me && (!meS || meS.registered === false)){
+      state.me = null; state.myEval = null; state.draft = null; store.del('pe-session');
+      state.authTab = 'first'; state.form = {};
+      state.msg = {type:'info', text:'설정이 초기화되었습니다. [처음 입장]에서 이름과 아이디로 다시 시작하세요.'};
+      render(true);
+    }
+    render();
+  });
+  api.subCfg(x => { state.cfg = x; state.cfgLoaded = true; render(); });
+  api.onAuth(u => {
+    state.adminUser = u;
+    if (api.isAdminUser(u) && !state.evalSub) state.evalSub = api.subFinals(l => { state.finals = l; render(); });
+    if (!api.isAdminUser(u) && state.evalSub){ state.evalSub(); state.evalSub = null; state.finals = []; }
+    render();
+  });
+  try {
+    const sess = JSON.parse(store.get('pe-session') || 'null');
+    if (sess && sess.key && await api.pinExists(sess.key)){
+      state.me = sess; state.myEval = await api.getEval(sess.key);
+      state.draft = state.myEval ? draftOf(state.myEval) : blankDraft();
+    } else store.del('pe-session');
+  } catch { store.del('pe-session'); }
+  window.addEventListener('hashchange', () => { state.msg = null; render(true); });
+  render(true);
+}
+boot();
+</script>
+</body>
+</html>
