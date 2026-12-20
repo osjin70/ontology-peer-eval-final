@@ -88,6 +88,12 @@ footer a{color:var(--sub)}
 .big-status.closed{background:#eceff3;color:var(--sub)}
 .matrix td.z{color:#b6bcc6}
 .stepper{display:flex;align-items:center;gap:8px}
+.numbox{display:flex;align-items:center;gap:4px;margin:0}
+.grp .row-flex{flex-wrap:nowrap}
+.grp .row-flex>div:first-child{min-width:0;flex:1}
+.numbox{flex:none}
+.numbox input{width:72px;height:48px;text-align:center;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;padding:0;border-radius:12px;background:#fff}
+.numbox small{font-size:14px;font-weight:600;color:var(--sub)}
 .stepper button{width:44px;height:44px;padding:0;font-size:22px;font-weight:700;border-radius:12px;background:#fff}
 .stepper .sv{min-width:56px;text-align:center;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
 .stepper .sv small{font-size:13px;font-weight:600;margin-left:2px}
@@ -527,6 +533,9 @@ const stepper = (part, i, v, max, min) => `
     <span class="sv">${v}<small>점</small></span>
     <button data-act="step" data-part="${part}" data-i="${i}" data-d="1" ${v >= max ? 'disabled' : ''} aria-label="1점 더하기">+</button>
   </div>`;
+const numIn = (part, i, v, max, min) => `
+  <label class="numbox"><input type="text" inputmode="numeric" autocomplete="off" maxlength="2" class="numin"
+    data-num="${part}" data-i="${i}" data-max="${max}" data-min="${min}" value="${v}" aria-label="점수 입력 (${min}~${max}점)"><small>점</small></label>`;
 const partMeter = (got, total, err) => `
   <div class="pm"><span class="pm-num ${got === total && !err ? 'ok' : ''}">${got} / ${total}점</span>${err ? `<span class="pm-err">${esc(err)}</span>` : `<span class="pm-ok">✓ 완료</span>`}</div>`;
 
@@ -594,14 +603,14 @@ function viewForm(me, c, used, left){
       <div class="grp g${x}"><div class="row-flex" style="justify-content:space-between">
         <div><div class="gn"><span class="dot" style="background:var(--g${x})"></span>${x}조</div>
         <div class="mem">${ROSTER.filter(r => r.group === x).map(r => esc(r.name)).join(', ')}</div></div>
-        ${stepper('t', x-1, d.t[x-1], c.teamMax, c.teamMin)}
+        ${numIn('t', x-1, d.t[x-1], c.teamMax, c.teamMin)}
       </div></div>`).join('')}
   </div>
   <div class="card">
     ${sec('②', '팀원 기여도', psum, c.peerTotal, errs.p)}
     <p class="muted">프로젝트를 진행하며 기여도가 높았던 같은 팀원에게 ${c.peerTotal}점을 나눠 주세요.${mates.length === 1 ? ' (팀원이 한 명이라 10점을 모두 그 팀원에게 줍니다)' : ''}</p>
     ${mates.map(r => `
-      <div class="prow"><span>${esc(r.name)}</span>${stepper('p', r.i, d.p[r.i], Math.min(c.peerMax, c.peerTotal), 0)}</div>`).join('')}
+      <div class="prow"><span>${esc(r.name)}</span>${numIn('p', r.i, d.p[r.i], Math.min(c.peerMax, c.peerTotal), 0)}</div>`).join('')}
   </div>
   <div class="card">
     ${sec('③', '학기 기여도', csum, c.classTotal, errs.c)}
@@ -937,6 +946,22 @@ $app.addEventListener('submit', e => {
 });
 const syncForm = e => { const k = e.target.dataset && e.target.dataset.f; if (k) state.form[k] = e.target.value; };
 $app.addEventListener('input', syncForm);
+// ①② 숫자 직접 입력: 숫자만 받고 범위를 넘으면 상한으로 맞춘 뒤, 화면을 다시 그리고 입력칸 포커스를 되살림
+$app.addEventListener('input', e => {
+  const el = e.target; if (!el.dataset || !el.dataset.num || !state.draft) return;
+  const part = el.dataset.num, i = +el.dataset.i, max = +el.dataset.max, min = +el.dataset.min;
+  const raw = el.value.replace(/[^0-9]/g, '').slice(0, 2);
+  const v = raw === '' ? min : Math.max(min, Math.min(max, +raw));
+  state.draft[part][i] = v; state.msg = null;
+  render(true);
+  const n = $app.querySelector(`[data-num="${part}"][data-i="${i}"]`);
+  if (n){ n.value = raw === '' ? '' : String(v); numRefocus = true; n.focus(); numRefocus = false; n.setSelectionRange(n.value.length, n.value.length); }
+});
+let numRefocus = false;   // 다시 그린 뒤 포커스를 되살릴 때는 전체 선택하지 않음
+// 입력칸을 누르거나 Tab으로 오면 기존 숫자를 전체 선택 → 새로 치면 바로 바뀜
+$app.addEventListener('focusin', e => { const t = e.target; if (t.dataset && t.dataset.num && !numRefocus) t.select(); });
+$app.addEventListener('click', e => { const t = e.target; if (t.dataset && t.dataset.num) t.select(); });
+$app.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.num && e.target.value === '') e.target.value = e.target.dataset.min; });
 $app.addEventListener('change', syncForm);
 $app.addEventListener('click', guard(async e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
