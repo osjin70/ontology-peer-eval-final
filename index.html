@@ -155,7 +155,7 @@ const DEFAULT_FINAL = {
   maxSubmits: 4,                  // 최초 제출 1회 + 수정 3회
   teamTotal: 25, teamMax: 15, teamMin: 0,      // ① 다른 팀 평가
   peerTotal: 10, peerMax: 10,                  // ② 같은 팀원 기여도 (1인 상한 없음 = 10)
-  classTotal: 10, classMax: 3, classIncludeTeam: true,   // ③ 학기 기여도
+  classTotal: 15, classMax: 3, classIncludeTeam: true,   // ③ 학기 기여도
   wTeam: 60, wPeer: 25, wClass: 15,            // 성적 환산 가중치(%)
   peerMode: 'raw',                             // ② 환산: raw = 받은 점수 그대로 / index = 팀 평균 대비 지수
   roster: ROSTER.map(r => r.sid),
@@ -608,9 +608,8 @@ function viewForm(me, c, used, left){
     <p class="muted">이번 학기 수업에서 기여도가 높았던 학생에게 ${c.classTotal}점을 나눠 주세요. 한 사람 최대 ${c.classMax}점이라 최소 ${Math.ceil(c.classTotal / c.classMax)}명에게 주게 됩니다. (예: 자료 공유, 질문·토론, 다른 팀 지원)</p>
     ${GROUPS.map(x => {
       const list = others.filter(r => r.group === x); if (!list.length) return '';
-      return `<div class="cgroup"><div class="cg-h"><span class="dot" style="background:var(--g${x})"></span>${x}조${x === g ? ' (우리 팀)' : ''}</div>
-        ${list.map(r => `<div class="crow"><span>${esc(r.name)}</span><div class="pills4">${Array.from({length: c.classMax + 1}, (_, v) =>
-          `<button data-act="cpick" data-i="${r.i}" data-v="${v}" class="${d.c[r.i] === v ? 'on' : ''}">${v}</button>`).join('')}</div></div>`).join('')}</div>`;
+      return `<div class="cgroup"><div class="cg-h"><span class="dot" style="background:var(--g${x})"></span>${x}조</div>
+        ${list.map(r => `<div class="crow"><span>${esc(r.name)}</span>${stepper('c', r.i, d.c[r.i], c.classMax, 0)}</div>`).join('')}</div>`;
     }).join('')}
   </div>
   <div class="card">
@@ -947,7 +946,7 @@ $app.addEventListener('click', guard(async e => {
     case 'back-verify': state.verified = null; state.form.pin = ''; state.form.pin2 = ''; state.msg = null; render(true); break;
     case 'step': {
       const part = b.dataset.part, i = +b.dataset.i, dlt = +b.dataset.d;
-      const max = part === 't' ? c.teamMax : Math.min(c.peerMax, c.peerTotal), min = part === 't' ? c.teamMin : 0;
+      const max = part === 't' ? c.teamMax : part === 'c' ? c.classMax : Math.min(c.peerMax, c.peerTotal), min = part === 't' ? c.teamMin : 0;
       state.draft[part][i] = Math.max(min, Math.min(max, state.draft[part][i] + dlt)); state.msg = null; render(true); break;
     }
     case 'cpick': state.draft.c[+b.dataset.i] = +v; state.msg = null; render(true); break;
